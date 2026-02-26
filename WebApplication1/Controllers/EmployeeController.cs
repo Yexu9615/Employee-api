@@ -38,7 +38,7 @@ namespace EmployeeApi.Controllers
         [HttpGet("{id}", Name = "GetEmployeeById")]
         public async Task<ActionResult<EmployeeResponse>> GetEmployeeById(Guid id)
         {
-            var response = await _employeeService.GetEmployeeByIdAsync(id);
+            EmployeeResponse response = await _employeeService.GetEmployeeByIdAsync(id);
             return Ok(response);
         }
         [HttpPut("deactivate/{id}")]
